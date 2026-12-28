@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram version="1" name="GetTimeOff">
+	<entities>
+		<data-source id="postgres-jdbc-1a2bee94c24-6f01bcd292a4780f">
+			<entity id="1" name="account" fq-name="public.account">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="2" name="account_user" fq-name="public.account_user">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="3" name="department" fq-name="public.department">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="4" name="department_users_list" fq-name="public.department_users_list">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="5" name="employee_approver" fq-name="public.employee_approver">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="6" name="leave_policies" fq-name="public.leave_policies">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="7" name="leave_request" fq-name="public.leave_request">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="8" name="leave_type" fq-name="public.leave_type">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="9" name="leaves_balance" fq-name="public.leaves_balance">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="10" name="organization" fq-name="public.organization">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="11" name="public_holiday" fq-name="public.public_holiday">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="12" name="public_holiday_date_list" fq-name="public.public_holiday_date_list">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="13" name="roles" fq-name="public.roles">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+			<entity id="14" name="user" fq-name="public.&quot;user&quot;">
+				<path name="public"/>
+				<path name="vacation_accounting_erd"/>
+			</entity>
+		</data-source>
+	</entities>
+	<relations>
+		<relation name="account_user_account_id_fkey" fq-name="public.account_user.account_user_account_id_fkey" type="fk" pk-ref="1" fk-ref="2"/>
+		<relation name="fk_c1ee637c9b6b5fba" fq-name="public.organization.fk_c1ee637c9b6b5fba" type="fk" pk-ref="1" fk-ref="10"/>
+		<relation name="department_parent_id_organization_id_fkey" fq-name="public.department.department_parent_id_organization_id_fkey" type="fk" pk-ref="3" fk-ref="3"/>
+		<relation name="fk_1948bafaae80f5df" fq-name="public.department_users_list.fk_1948bafaae80f5df" type="fk" pk-ref="3" fk-ref="4"/>
+		<relation name="fk_7dc8f7788313f474" fq-name="public.leave_request.fk_7dc8f7788313f474" type="fk" pk-ref="8" fk-ref="7"/>
+		<relation name="fk_cd1de18a32c8a3de" fq-name="public.department.fk_cd1de18a32c8a3de" type="fk" pk-ref="10" fk-ref="3"/>
+		<relation name="employee_approver_organization_id_fkey" fq-name="public.employee_approver.employee_approver_organization_id_fkey" type="fk" pk-ref="10" fk-ref="5"/>
+		<relation name="fk_dea3976d32c8a3de" fq-name="public.leave_policies.fk_dea3976d32c8a3de" type="fk" pk-ref="10" fk-ref="6"/>
+		<relation name="fk_e2bc439132c8a3de" fq-name="public.leave_type.fk_e2bc439132c8a3de" type="fk" pk-ref="10" fk-ref="8"/>
+		<relation name="fk_8251a79732c8a3de" fq-name="public.leaves_balance.fk_8251a79732c8a3de" type="fk" pk-ref="10" fk-ref="9"/>
+		<relation name="fk_8744ed8632c8a3de" fq-name="public.public_holiday.fk_8744ed8632c8a3de" type="fk" pk-ref="10" fk-ref="11"/>
+		<relation name="fk_e98ed7601998aaad" fq-name="public.public_holiday_date_list.fk_e98ed7601998aaad" type="fk" pk-ref="11" fk-ref="12"/>
+		<relation name="fk_1948bafad60322ac" fq-name="public.department_users_list.fk_1948bafad60322ac" type="fk" pk-ref="13" fk-ref="4"/>
+		<relation name="account_user_user_id_fkey" fq-name="public.account_user.account_user_user_id_fkey" type="fk" pk-ref="14" fk-ref="2"/>
+		<relation name="fk_1948bafaa76ed395" fq-name="public.department_users_list.fk_1948bafaa76ed395" type="fk" pk-ref="14" fk-ref="4"/>
+		<relation name="employee_approver_approver_id_fkey" fq-name="public.employee_approver.employee_approver_approver_id_fkey" type="fk" pk-ref="14" fk-ref="5"/>
+		<relation name="employee_approver_user_id_fkey" fq-name="public.employee_approver.employee_approver_user_id_fkey" type="fk" pk-ref="14" fk-ref="5"/>
+		<relation name="fk_7dc8f778a76ed395" fq-name="public.leave_request.fk_7dc8f778a76ed395" type="fk" pk-ref="14" fk-ref="7"/>
+		<relation name="fk_7dc8f778bb23766c" fq-name="public.leave_request.fk_7dc8f778bb23766c" type="fk" pk-ref="14" fk-ref="7"/>
+		<relation name="fk_8251a797a76ed395" fq-name="public.leaves_balance.fk_8251a797a76ed395" type="fk" pk-ref="14" fk-ref="9"/>
+	</relations>
+</diagram>
